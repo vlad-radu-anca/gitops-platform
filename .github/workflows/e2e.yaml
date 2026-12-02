@@ -63,6 +63,12 @@ jobs:
       - name: Smoke test through the gateway
         run: make smoke
 
+      # Without this a failed step only says "timed out". Runs before the summary,
+      # so the cause is the first thing in the failed job's log.
+      - name: Diagnose a failure
+        if: failure()
+        run: scripts/diagnose.sh
+
       - name: Job summary
         if: always()
         run: scripts/summary.sh >> "$GITHUB_STEP_SUMMARY"

@@ -8,7 +8,7 @@ REVISION             ?= main
 SRE_REVISION         ?=
 
 .DEFAULT_GOAL := help
-.PHONY: help up cluster argocd root wait smoke status password validate down
+.PHONY: help up cluster argocd root wait smoke diagnose status password validate down
 
 help: ## Show the available targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -38,6 +38,9 @@ wait: ## Wait until every Application is synced and healthy
 
 smoke: ## Call each service through the gateway
 	scripts/smoke-test.sh
+
+diagnose: ## Show pods that are not ready, why, and the warning events
+	scripts/diagnose.sh
 
 status: ## List Applications with their sync and health status
 	@kubectl get applications -n argocd
